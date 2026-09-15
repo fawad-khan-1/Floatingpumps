@@ -90,7 +90,21 @@ The system was tested through multiple More and Less input sequences to verify t
 
 
 
-Ladder logic screenshots and photographs of the physical PLC test setup will be added here.
+## Ladder Logic Screenshots
+
+The following screenshots show representative sections of the ladder logic. Because the complete ladder program spans multiple networks, only the major control and sequencing sections are shown here. The complete implementation is available in the TIA Portal project included in this repository.
+
+### Program Inputs and Outputs
+
+![Program Inputs and Outputs](screenshots/program-input-out.png)
+
+### Pump Turn-On Control Logic
+
+![Pump Turn-On Control Logic](screenshots/pump-turn-on-control-logic.png)
+
+### Pump Turn-Off Control Logic
+
+![Pump Turn-Off Control Logic](screenshots/pump-turnoff-control-logic.png)
 
 
 
