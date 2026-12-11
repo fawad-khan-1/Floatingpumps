@@ -1,0 +1,68 @@
+Floating Master Pump Logic for Lab 11
+
+Turn on:
+Demand = 0
+More_Button = true
+Pump_Demand = Pump_Demand + 1
+if (Pump_Demand >= 1 and (p3_on_last = true or (p1_on_last and p2_on_last and p3_on_last == false))
+   pump1 = on
+   p1_on_last = true 
+else if (Pump_Demand >= 2 and (p1_on_last == true))
+   pump2 = on
+   p2_on_last = true
+   p1_on_last = false
+else if (Pump_Demand == 3 and (p2_on_last == true))
+   pump3 = 0n
+   p3_last = true
+   p2_on_last = false
+
+Turn off:
+Less_Button = true
+Less_Demand = Less_Demand - 1
+if (Less_Demand == 0)------>Turn off all three pumps
+   pump3 = off
+   p3_on_last = false
+   pump2 = off
+   p2_on_last = false
+   pump1 = off
+   p1_on_last = false
+if (Pump_Demand == 2)----->Three pumps are on. Turn one pump off, and keep two on
+   if (p3_on_last == true)
+      pump2 = off
+   else if (p2_on_last == true)
+      pump1 = off
+   else if (p1_on_last == true)
+      pump3 = off
+if (Pump_Demand == 1)------->Two pumps are on. Turn one pump off, and keep one on 
+   if (p3_on_last == true)
+      pump1 = off
+   else if (p2_on_last == true)
+      pump3 = off
+   else if (p1_on_last == true)
+      pump2 = off
+
+p1--->p2---->p3           //MoreCooling = 3 with p3 as last
+p2--->p3                  //LessCooling = 2 with p3 still last
+p3                        //LessCooling = 1 with p3 still last
+p2--->p3---->p1           //MoreCooling = 3 with p1 as new last
+p3--->p1                  //LessCooling = 2 with p1 still last
+p3--->p1---->p2           //MoreCooling = 3 with p2 as new last
+p1--->p2                  //LessCooling = 2 with p2 still last
+p2                        //LessCooling = 1 with p2 still last
+p2--->p3                  //MoreCooling = 2 with p3 as last
+p2--->p3--->p1            //MoreCooling = 3 with p1 as new last
+All pumps off that is 0 pumps running     //LessCooling = 0
+Constraint-1: Maintain sequence p1---p2---p3---p1---p2---p3--p1---p2---p3---p1--- (and so on)
+Constraint-2: p1 can only turn on if no pump is running, or if only p3 is on as the last one, or if both p2 and p3 are running with p3 as the last one. It cannot turn on after p2
+Constraint-3: p2 can only turn on if p1 is the only pump running, or if both p1 and p3 are on, but p1 is the last one
+Constraint-4: p3 can only turn on if p2 is the only pump running as the last one, or if both p1 and p2 are on with p2 as the last one. It cannot turn on after p1 as the last pump
+
+When Turning on:
+When Pump_Demand = 1, First pump turns on (p1)               //MoreCooling = 1 (p1 is last)
+When Pump_Demand = 2, Second pump turns on (p1--->p2)        //MoreCooling = 2 (p2 is last)
+When Pump_Demand = 3, Third pump turns on (p1--->p2---> p3)  //MoreCooling = 3 (p3 is last)
+
+When Turning off:
+When Pump_Demand--->3 - 1 = 2, running pumps go down from three to two (2 pumps left)
+When Pump_Demand--->2 - 1 = 1, running pumps go down from two to one (1 pump left)
+When Pump_Demand--->1 - 1 = 0, the last running pump is turned off (all 3 pumps off)
